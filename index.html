@@ -1,0 +1,111 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildSphere | Thư Viện Động Vật Hoang Dã</title>
+    
+    <!-- FONT CHỮ HIỆN ĐẠI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FILE CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo">WildSphere</div>
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Tìm kiếm tên loài vật...">
+            <span class="search-icon">🔍</span>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Bảo Tồn Kỳ Quan Thiên Nhiên</h1>
+        <p>Hành trình khám phá sự đa dạng sinh học và tập tính của các loài động vật hoang dã trên toàn cầu.</p>
+    </div>
+</section>
+
+
+<!-- ================= PHẦN THÊM MỚI: TABS PHÂN LOẠI SINH HỌC ================= -->
+<div class="sticky-controls">
+    <!-- HỆ THỐNG LỌC SINH HỌC -->
+    <section class="category-section">
+        <div class="category-tabs">
+            <div class="tab active" data-class="all">🌍 Tất cả các loài</div>
+            <div class="tab" data-class="linh-truong">🐒 Linh trưởng</div>
+            <div class="tab" data-class="thu">🐅 Thú có vú</div>
+            <div class="tab" data-class="bo-sat">🐊 Bò sát</div>
+            <div class="tab" data-class="luong-cu">🐸 Lưỡng cư</div>
+            <div class="tab" data-class="chim">🦅 Chim</div>
+        </div>
+    </section>
+
+    <!-- HỆ THỐNG LỌC CHÂU LỤC -->
+    <section class="filter-section">
+        <div class="pills-wrapper">
+            <div class="indicator" id="indicator"></div>
+            <button class="pill active" data-continent="all">Tất cả khu vực</button>
+            <button class="pill" data-continent="Châu Á">Châu Á</button>
+            <button class="pill" data-continent="Châu Phi">Châu Phi</button>
+            <button class="pill" data-continent="Bắc Mỹ">Bắc Mỹ</button>
+            <button class="pill" data-continent="Nam Mỹ">Nam Mỹ</button>
+            <button class="pill" data-continent="Châu Âu">Châu Âu</button>
+            <button class="pill" data-continent="Châu Úc">Châu Úc</button>
+            <button class="pill" data-continent="Châu Nam Cực">Nam Cực</button>
+        </div>
+    </section>
+</div>
+
+<main>
+    <!-- Danh sách các Card động vật sẽ đổ vào đây -->
+    <div class="grid" id="list"></div>
+</main>
+
+<!-- MODAL CHI TIẾT-->
+<div id="animalModal" class="modal">
+    <div class="modal-content">
+        <!-- Nút đóng -->
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        
+        <!-- BẮT BUỘC PHẢI CÓ LỚP MODAL-BODY NÀY ĐỂ CHIA 2 CỘT -->
+        <div class="modal-body">
+            <!-- BÊN TRÁI: ẢNH -->
+            <div class="m-left">
+                <img id="m-img" src="" alt="Hình ảnh">
+            </div>
+            
+            <!-- BÊN PHẢI: CHỮ -->
+            <div class="m-right">
+                <h2 id="m-name"></h2>
+                <div id="m-status-container"></div> 
+                <h4>Mô tả sơ lược</h4>
+                <p id="m-desc"></p>
+                <h4>Tập tính & Lối sống</h4>
+                <p id="m-habit"></p>
+                <div class="fact-box">
+                    <strong>💡 Sự thật thú vị:</strong>
+                    <p id="m-fact"></p>
+                </div>
+                <div class="status-legend">
+                     <strong>Chú thích IUCN:</strong> <br>
+                     EN: Nguy cấp | VU: Sắp nguy cấp | NT: Sắp bị đe dọa | LC: Ít lo ngại
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<footer>
+    <p>© 2026 WildSphere Project</p>
+</footer>
+
+<!-- FILE JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

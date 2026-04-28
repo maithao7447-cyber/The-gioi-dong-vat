@@ -1,0 +1,299 @@
+/* --- BIẾN MÀU (KHÔI PHỤC MÀU GỐC) --- */
+:root {
+    --bg-light: #fdfaf2;       /* Nền kem nhạt gốc */
+    --primary-dark: #0B1F3A;   /* Xanh đen gốc */
+    --muted: #746C6B;          /* Chữ phụ xám */
+    --accent: #C49A68;         /* Vàng đồng gốc */
+    --white: #ffffff;
+}
+
+/* --- RESET & CƠ BẢN --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--primary-dark);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* --- HEADER --- */
+/* --- HEADER CHUẨN --- */
+/* --- HEADER CHUẨN --- */
+header {
+    background: #fff;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.header-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0B1F3A; /* Xanh đen */
+    letter-spacing: -0.5px;
+}
+
+/* --- THANH TÌM KIẾM DẠNG VIÊN THUỐC (PILL) --- */
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 45px 10px 20px;
+    border-radius: 30px;
+    border: 1px solid #e0e0e0;
+    background: #f9f9f9;
+    font-size: 0.9rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box input:focus {
+    background: #fff;
+    border-color: #0B1F3A;
+    box-shadow: 0 0 0 4px rgba(11, 31, 58, 0.05);
+}
+
+.search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    color: #555;
+}
+
+/* --- HERO BANNER --- */
+.hero {
+    height: 350px; /* Tăng độ cao banner để thấy ảnh sư tử rõ hơn */
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                url('./image/châu phi/sutu2.avif') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* --- TABS PHÂN LOẠI (GIỐNG MẪU) --- */
+.category-section {
+    background: #fff;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.category-tabs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tab {
+    padding: 10px 20px;
+    border-radius: 8px; /* Bo góc nhẹ như trong ảnh */
+    background: #f2f2f2;
+    color: #333;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Khoảng cách giữa emoji và chữ */
+}
+
+/* Trạng thái đang chọn (Active) */
+.tab.active {
+    background: #0B1F3A; /* Màu xanh đen giống mẫu */
+    color: #fff;
+}
+
+.tab:hover:not(.active) {
+    background: #e5e5e5;
+}
+
+/* PILLS CHÂU LỤC (XÁM - INDICATOR VÀNG ĐỒNG) */
+.filter-section { padding: 8px 0 !important; display: flex; justify-content: center; }
+.pills-wrapper { background: #e2e2e2; padding: 3px; border-radius: 30px; display: inline-flex; position: relative; }
+.indicator {
+    position: absolute; height: 28px;
+    background: var(--accent); /* Màu vàng đồng lúc đầu của bạn */
+    border-radius: 30px; transition: 0.4s cubic-bezier(0.23, 1, 0.32, 1); z-index: 1;
+}
+.pill {
+    padding: 4px 16px; font-size: 0.75rem; font-weight: 500;
+    border: none; background: transparent; cursor: pointer;
+    color: var(--primary-dark); position: relative; z-index: 2;
+}
+.pill.active { color: var(--white); }
+
+/* --- GRID & CARDS --- */
+/* --- CẬP NHẬT GRID & CARDS GIỐNG MẪU --- */
+.grid {
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); /* Tăng kích thước tối thiểu một chút */
+    gap: 25px; /* Tăng khoảng cách giữa các card cho thoáng */
+    padding: 30px 5%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--white); 
+    border-radius: 12px; /* Bo góc vừa phải như trong ảnh */
+    overflow: hidden; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Đổ bóng nhẹ tự nhiên */
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* Hiệu ứng mượt mà */
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- HIỆU ỨNG KHI LƯỚT CHUỘT VÀO CARD --- */
+.card:hover {
+    transform: translateY(-10px); /* Nhấc card lên cao hơn */
+    box-shadow: 0 15px 35px rgba(11, 31, 58, 0.15); /* Đổ bóng đậm hơn khi lướt vào */
+}
+
+/* --- KHUNG CHỨA ẢNH --- */
+.card-img-container {
+    height: 180px; /* Độ cao khung ảnh cố định */
+    background-color: #f7f4ec; /* Màu nền kem nhạt giống trong ảnh mẫu */
+    overflow: hidden;
+    position: relative;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Để ảnh lấp đầy khung hình mà không bị méo */
+    transition: transform 0.6s ease; /* Hiệu ứng zoom ảnh */
+}
+
+/* Zoom ảnh khi hover vào card */
+.card:hover img {
+    transform: scale(1.1); /* Ảnh phóng to nhẹ tạo cảm giác sống động */
+}
+
+/* --- PHẦN THÔNG TIN CHỮ (DƯỚI ẢNH) --- */
+.card-info { 
+    padding: 16px 20px; 
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Nhãn Châu lục (màu vàng đồng/cam) */
+.card-info p { 
+    color: #C49A68; /* Màu vàng đồng chuẩn theo mẫu */
+    font-size: 0.75rem; 
+    font-weight: 800; 
+    text-transform: uppercase; 
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+/* Tên động vật */
+.card-info h3 { 
+    font-size: 1.1rem; 
+    margin-top: 2px; 
+    color: var(--primary-dark); 
+    font-weight: 700;
+    line-height: 1.4;
+}
+/* --- MODAL (CHI TIẾT) --- */
+.modal {
+    display: none; position: fixed; z-index: 3000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background: rgba(11, 31, 58, 0.9); /* Xanh đen trong suốt */
+    backdrop-filter: blur(5px); align-items: center; justify-content: center;
+}
+.modal-content {
+    background: var(--bg-light); width: 90%; max-width: 900px;
+    height: 480px; border-radius: 20px; display: flex; overflow: hidden; position: relative;
+}
+.modal-body { display: flex; width: 100%; height: 100%; }
+.m-left { flex: 0 0 45%; background: #000; display: flex; align-items: center; justify-content: center; padding: 15px; }
+.m-left img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.m-right { flex: 1; padding: 30px; overflow-y: auto; text-align: left; }
+.m-right h2 { font-size: 1.8rem; margin-bottom: 5px; color: var(--primary-dark); }
+
+.status-tag-detail {
+    padding: 4px 12px; border-radius: 6px; font-size: 0.75rem;
+    color: white; font-weight: bold; margin-bottom: 15px; display: inline-block;
+}
+.bg-cr { background-color: #8B0000; } 
+.bg-en { background-color: #e74c3c; }
+.bg-vu { background-color: #e67e22; }
+.bg-nt { background-color: #f1c40f; color: #000; }
+.bg-lc { background-color: #2ecc71; }
+
+.fact-box {
+    margin-top: 20px; padding: 15px; font-size: 0.85rem;
+    background: rgba(196, 154, 104, 0.1); border-left: 4px solid var(--accent);
+}
+.close-btn {
+    position: absolute; right: 15px; top: 10px;
+    font-size: 26px; width: 35px; height: 35px; background: white;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; cursor: pointer; z-index: 100;
+}
+
+
+/* --- PHẦN CHÚ THÍCH IUCN TRONG MODAL --- */
+.status-legend {
+    margin-top: 20px;          /* Khoảng cách với phần trên */
+    padding-top: 10px;         /* Khoảng cách từ đường kẻ đến chữ */
+    border-top: 1px solid #eee; /* Đường kẻ ngang mờ để phân cách */
+    font-size: 0.75rem;        /* Cỡ chữ nhỏ lại (gốc thường là 1rem) */
+    color: #666;               /* Màu chữ xám nhẹ cho tinh tế */
+    line-height: 1.6;          /* Giãn dòng cho dễ đọc */
+}
+
+.status-legend strong {
+    color: var(--primary-dark); /* Tiêu đề chú thích đậm màu hơn một chút */
+    display: block;             /* Xuống dòng sau chữ "Chú thích IUCN" */
+    margin-bottom: 2px;
+    font-size: 0.8rem;
+}
+
+/* --- FOOTER --- */
+footer { text-align: center; padding: 30px; background: var(--primary-dark); color: var(--white); font-size: 0.8rem; }
+
+@media (max-width: 850px) {
+    .modal-body { flex-direction: column; }
+    .m-left { flex: 0 0 200px; }
+    .modal-content { height: 90vh; }
+}
